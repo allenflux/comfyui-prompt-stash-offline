@@ -1,25 +1,20 @@
-# Prompt Stash
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Prompt Stash · 按名称保存并复用常用提示词"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/077-stash-passthrough.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 将常用提示词按列表和名称保存，生成前可选择旧版本或暂停修改。保存节点同时输出正文和相关信息，便于后续复用。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/077-stash-passthrough.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["建立提示词列表"] --> B["按名称保存常用描述"] --> C["调取旧版并编辑"] --> D["将正文送入文本编码器"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![建立提示词列表 → 按名称保存常用描述 → 调取旧版并编辑 → 将正文送入文本编码器](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.7.4**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-prompt-stash-offline@1.7.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-prompt-stash-offline@1.7.4 --mode local --no-deps --e
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -45,15 +40,7 @@ comfy node install comfyui-prompt-stash-offline@1.7.4 --mode local --no-deps --e
 
 工作流标识 `PromptStashManager`　·　菜单 `utils`
 
-```mermaid
-flowchart LR
-    N["Prompt Stash Manager"]
-    B["new_list_name · STRING"] -->|可选| N
-    N --> Z["无数据输出端口"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Stash Manager · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +52,7 @@ flowchart LR
 
 工作流标识 `PromptStashPassthrough`　·　菜单 `utils`
 
-```mermaid
-flowchart LR
-    N["Prompt Stash Passthrough"]
-    B["use_input_text · BOOLEAN<br/>text · STRING<br/>prompt_text · STRING<br/>pause_to_edit · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Stash Passthrough · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +68,7 @@ flowchart LR
 
 工作流标识 `PromptStashSaver`　·　菜单 `utils`
 
-```mermaid
-flowchart LR
-    N["Prompt Stash Saver"]
-    B["use_input_text · BOOLEAN<br/>text · STRING<br/>prompt_text · STRING<br/>save_as_key · STRING<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>meta · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Stash Saver · 接线图](docs-cn/art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,6 +80,10 @@ flowchart LR
 | 可选 | `prompt_lists` | `COMBO` | 下拉选项 |
 | 输出 1 | `text` | `STRING` | 文本 |
 | 输出 2 | `meta` | `STRING` | 文本 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
